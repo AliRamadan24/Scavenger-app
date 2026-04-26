@@ -1,0 +1,20 @@
+//
+//  MeetXcodeApp.swift
+//  MeetXcode
+//
+//  Created by ali ramadan on 3/24/26.
+//
+
+import SwiftUI
+
+@main
+struct MeetXcodeApp: App {
+    var body: some Scene {
+        WindowGroup {
+            ContentView()
+        }
+    }
+}
+
+
+

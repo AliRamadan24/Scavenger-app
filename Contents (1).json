@@ -1,0 +1,173 @@
+//
+//  ContentView.swift
+//  MeetXcode
+//
+//  Created by ali ramadan on 3/24/26.
+//
+
+import SwiftUI
+
+struct ContentView: View {
+    @State var players: Int = 1
+    @State var workout: String = "Cardio"
+    @State var location: String = "YMCA"
+    
+    
+    
+    var body: some View {
+        NavigationStack{
+            ZStack{Color.background
+                VStack(alignment: .leading, spacing:20)
+                {
+                    Text("Scavenger!")
+                        .font(.largeTitle).fontWeight(.bold)
+                        .frame(maxWidth: .infinity)
+                        .padding(.top, 1)
+                        .foregroundStyle(.title)
+                    
+                    
+                    Text("Players:")
+                        .font(.title)
+                        .fontWeight(.bold)
+                    
+                    HStack(spacing: 12)
+                    {
+                        ForEach(1...4, id: \.self) { number in Button("\(number)"){players=number}
+                                .frame(width:70, height: 35)
+                                .background(Color.textBackground.opacity(players == number ? 0.2 : 0.1))
+                                .cornerRadius(20)
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 20)
+                                        .stroke(Color.black, lineWidth: 1))
+                                .foregroundColor(.black)
+                        }
+                    }
+                    
+                    
+                    Spacer()
+                    Text("Work Out Forms:")
+                        .font(.title)
+                        .fontWeight(.bold)
+                    HStack(spacing:12){
+                    
+                        Button("Cardio") {workout = "Cardio"}
+                                .frame(width:120, height:40)
+                                .background(Color.textBackground.opacity(workout == "Cardio" ? 0.2 : 0.1))
+                                .cornerRadius(12)
+                                .overlay(RoundedRectangle(cornerRadius:12).stroke(Color.black, lineWidth: 1))
+                                .foregroundColor(.black)
+                        
+                    
+                        
+                        
+                        Button("Full Body"){ workout = "Full Body"}
+                            .frame(width:120, height:40)
+                            .background(Color.textBackground.opacity(workout == "Full Body" ? 0.2 : 0.1))
+                            .cornerRadius(12)
+                            .overlay(RoundedRectangle(cornerRadius:12).stroke(Color.black, lineWidth: 1))
+                            .foregroundColor(.black)
+                    }
+                    .frame(maxWidth: .infinity)
+                    HStack
+                    {
+                        Button("Dance"){ workout = "Dance"}
+                            .frame(width:120, height:40)
+                            .background(Color.textBackground.opacity(workout == "Dance" ? 0.2 : 0.1))
+                            .cornerRadius(12)
+                            .overlay(RoundedRectangle(cornerRadius:12).stroke(Color.black, lineWidth: 1))
+                            .foregroundColor(.black)
+                    }
+                    
+                    .frame(maxWidth: .infinity)
+                    
+                    HStack(spacing:12){
+                        Button("Lower Body"){ workout = "Lower Body"}
+                            .frame(width:120, height:40)
+                            .background(Color.textBackground.opacity(workout == "Lower Body" ? 0.2 : 0.1))
+                            .cornerRadius(12)
+                            .overlay(RoundedRectangle(cornerRadius:12).stroke(Color.black, lineWidth: 1))
+                            .foregroundColor(.black)
+                        
+                        Button("Upper Body"){ workout = "Upper Body"}
+                            .frame(width:120, height:40)
+                            .background(Color.textBackground.opacity(workout == "Upper Body" ? 0.2 : 0.1))
+                            .cornerRadius(12)
+                            .overlay(RoundedRectangle(cornerRadius:12).stroke(Color.black, lineWidth: 1))
+                            .foregroundColor(.black)
+                    }
+                    .frame(maxWidth: .infinity)
+                    Spacer()
+                    Text("Location:")
+                        .font(.title)
+                        .fontWeight(.bold)
+                    
+                    HStack(spacing:12){
+                        Button("YMCA"){ location = "YMCA"}
+                            .frame(width:120, height:40)
+                            .background(Color.textBackground.opacity(location == "YMCA" ? 0.2 : 0.1))
+                            .cornerRadius(12)
+                            .overlay(RoundedRectangle(cornerRadius:12).stroke(Color.black, lineWidth: 1))
+                            .foregroundColor(.black)
+                        
+                        Button("Home Gym"){location = "Home Gym"}
+                            .frame(width:120, height:40)
+                            .background(Color.textBackground.opacity(location == "Home Gym" ? 0.2 : 0.1))
+                            .cornerRadius(12)
+                            .overlay(RoundedRectangle(cornerRadius:12).stroke(Color.black, lineWidth: 1))
+                            .foregroundColor(.black)
+                    }
+                    .frame(maxWidth: .infinity)
+                    
+                    HStack(spacing:12){
+                        Button("Nature"){location = "Nature"}
+                            .frame(width:120, height:40)
+                            .background(Color.textBackground.opacity(location == "Nature" ? 0.2 : 0.1))
+                            .cornerRadius(12)
+                            .overlay(RoundedRectangle(cornerRadius:12).stroke(Color.black, lineWidth: 1))
+                            .foregroundColor(.black)
+                        
+                        Button("Parking Lot"){location = "Parking Lot"}
+                            .frame(width:120, height:40)
+                            .background(Color.textBackground.opacity(location == "Parking Lot" ? 0.2 : 0.1))
+                            .cornerRadius(12)
+                            .overlay(RoundedRectangle(cornerRadius:12).stroke(Color.black, lineWidth: 1))
+                            .foregroundColor(.black)
+                    }
+                    .frame(maxWidth: .infinity)
+                    
+                    
+                    
+                    
+                    Spacer()
+                    NavigationLink{
+                        secondView(players: players, workout: workout , location: location)
+                    }label: {
+                        Text("Generate")
+                            .font(.headline)
+                            .foregroundColor(.white)
+                            .frame(maxWidth: 200, minHeight:50)
+                            .background(Color("generate").opacity(0.4))
+                            .cornerRadius(25)
+                            .frame(maxWidth: .infinity)
+                            .padding(.top, 20)
+                        Spacer()
+                    }
+                }
+                
+            }
+            
+            .padding()
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .background(Color(.background))
+            
+        }
+    }
+    
+}
+
+
+
+
+#Preview {
+    ContentView()
+}
